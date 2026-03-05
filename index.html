@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biographies Checklist - Greta Thunberg</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f0f2f5;
+    padding: 16px;
+    color: #333;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-family: 'Georgia', serif;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    text-align: center;
+    margin-bottom: 4px;
+    color: #1a1a1a;
+  }
+  .subtitle {
+    text-align: center;
+    color: #666;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+  }
+  .summary-bar {
+    background: linear-gradient(135deg, #27ae60, #2ecc71);
+    color: white;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 12px rgba(39,174,96,0.3);
+  }
+  .summary-bar .big-num {
+    font-size: 2.2rem;
+    font-weight: 800;
+  }
+  .summary-bar .label {
+    font-size: 1rem;
+    opacity: 0.95;
+  }
+  .section-header {
+    background: #2c3e50;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px 8px 0 0;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.5px;
+    margin-top: 20px;
+  }
+  .criteria-group {
+    background: white;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    overflow: hidden;
+    margin-bottom: 4px;
+  }
+  .criteria-row {
+    display: grid;
+    grid-template-columns: 110px 1fr auto;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .criteria-row:last-child { border-bottom: none; }
+  .criteria-row:hover { background: #f8fdf9; }
+  .criteria-row.expanded { background: #f0faf3; }
+  .cat-label {
+    padding: 12px 10px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: #2c3e50;
+    display: flex;
+    align-items: center;
+    border-right: 3px solid #27ae60;
+    text-align: center;
+    justify-content: center;
+    line-height: 1.3;
+  }
+  .criteria-text {
+    padding: 12px 14px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    display: flex;
+    align-items: center;
+  }
+  .rating {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 130px;
+    justify-content: center;
+  }
+  .rating-box {
+    width: 28px; height: 28px;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: #999;
+    background: #fafafa;
+    flex-shrink: 0;
+  }
+  .rating-box.active {
+    border-color: #27ae60;
+    background: #27ae60;
+    color: white;
+    font-size: 0.85rem;
+  }
+  .evidence-panel {
+    display: none;
+    grid-column: 1 / -1;
+    background: #eafaf1;
+    padding: 14px 18px;
+    border-top: 1px dashed #a3d9b1;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: #2d6a4f;
+  }
+  .evidence-panel strong { color: #1b4332; }
+  .evidence-panel .quote {
+    background: white;
+    border-left: 3px solid #27ae60;
+    padding: 6px 12px;
+    margin: 6px 0;
+    border-radius: 0 4px 4px 0;
+    font-style: italic;
+    color: #555;
+  }
+  .criteria-row.expanded + .evidence-panel,
+  .evidence-panel.show { display: block; }
+  .expand-hint {
+    font-size: 0.75rem;
+    color: #aaa;
+    text-align: center;
+    margin: 12px 0 0 0;
+  }
+  .tap-icon {
+    font-size: 0.7rem;
+    color: #27ae60;
+    margin-left: 6px;
+    opacity: 0.6;
+  }
+
+  @media (max-width: 600px) {
+    .criteria-row {
+      grid-template-columns: 80px 1fr auto;
+    }
+    .cat-label { font-size: 0.72rem; padding: 10px 6px; }
+    .criteria-text { font-size: 0.82rem; padding: 10px 8px; }
+    .rating { min-width: 100px; padding: 10px 6px; gap: 4px; }
+    .rating-box { width: 24px; height: 24px; font-size: 0.55rem; }
+    .rating-box.active { font-size: 0.75rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>📋 Biographies Student Checklist</h1>
+  <p class="subtitle">Grade 4: 2025–2026 — <em>Greta Thunberg: A Voice for the Planet</em></p>
+
+  <div class="summary-bar">
+    <span class="big-num">20/20</span>
+    <span class="label">All criteria rated <strong>YES!</strong> — Tap any row to see evidence from your article.</span>
+  </div>
+
+  <!-- STRUCTURE -->
+  <div class="section-header">📐 Structure</div>
+  <div class="criteria-group" id="structure-group">
+
+    <div class="criteria-row" onclick="toggle(this)">
+      <div class="cat-label">Overall</div>
+      <div class="criteria-text">I taught the reader about a person by including facts, details, quotes, and ideas in my writing.<span class="tap-icon">▼</span></div>
+      <div class="rating"><div class="rating-box">NY</div><div class="rating-box">S</div><div class="rating-box active">✓</div></div>
+    </div>
+    <div class="evidence-panel">
+      <strong>Evidence:</strong> Your article is packed with facts (born 3 Jan 2003, Stockholm), details (her childhood, diagnosis, school strike), direct quotes ("You have stolen my dreams and my childhood with your empty words"), and ideas about courage and making a difference.
+    </div>
+
+    <div class="criteria-row" onclick="toggle(this)">
+      <div class="cat-label">Research</div>
+      <div class="criteria-text">I gathered my information from a variety of trustworthy sources.<span class="tap-icon">▼</span></div>
+      <div class="rating"><div class="rating-box">NY</div><div class="rating-box">S</div><div class="rating-box active">✓</div></div>
+    </div>
+    <div class="evidence-panel">
+      <strong>Evidence:</strong> The range of specific information — exact dates, award names, UN summit details, Time magazine, Amnesty International, specific quotes from different occasions — strongly suggests research from multiple trustworthy sources.
+    </div>
+
+    <div class="criteria-row" onclick="toggle(this)">
+      <div class="cat-label">Research</div>
+      <div class="criteria-text">My note-taking was accurate and in my own words.<span class="tap-icon">▼</span></div>
+      <div class="rating"><div class="rating-box">NY</div><div class="rating-box">S</div><div class="rating-box active">✓</div></div>
+    </div>
+    <div class="evidence-panel">
+      <strong>Evidence:</strong> The writing reads naturally and fluently — it clearly sounds like a student's own voice rather than copied text. Facts are woven into your own sentences smoothly.
+    </div>
+
+    <div class="criteria-row" onclick="toggle(this)">
+      <div class="cat-label">Lead</div>
+      <div class="criteria-text">I hooked in my readers and let them know that I would teach them different things about a person.<span class="tap-icon">▼</span></div>
+      <div class="rating"><div class="rating-box">NY</div><div class="rating-box">S</div><div class="rating-box active">✓</div></div>
+    </div>
+    <div class="evidence-panel">
+      <strong>Evidence:</strong> Your introduction opens with two engaging rhetorical questions that pull the reader in:
+      <div class="quote">"Have you ever felt so strongly about something that you simply had to speak up? Imagine being just fifteen years old and deciding to challenge the most powerful leaders in the world."</div>
+      You then preview the topics: courage, determination, and the power of believing no one is too small to make a difference.
+    </div>
+
+    <div class="criteria-row" onclick="toggle(this)">
+      <div class="cat-label">Transitions</div>
+      <div class="criteria-text">I connected different pieces of information using transition words and phrases.<span class="tap-icon">▼</span></div>
+      <div class="rating"><div class="rating-box">NY</div><div class="rating-box">S</div><div class="rating-box active">✓</div></div>
+    </div>
+    <div class="evidence-panel">
+      <strong>Evidence:</strong> Excellent range of transitions used throughout:
+      <div class="quote">"As a result of her growing concern…" · "Because of this…" · "Before long…" · "Moreover, being a young autistic activist…" · "Despite this…" · "For example, in 2023…" · "After years of balancing…" · "Later that September…"</div>
+    </div>
+
+    <div class="criteria-row" onclick="toggle(this)">
+      <div class="cat-label">Ending</div>
+      <div class="criteria-text">I concluded my writing by summarising key points and leaving the reader with a final thought about why this person matters.<span class="tap-icon">▼</span></div>
+      <div class="rating"><div class="rating-box">NY</div><div class="rating-box">S</div><div class="rating-box active">✓</div></div>
+    </div>
+    <div class="evidence-panel">
+      <strong>Evidence:</strong> Your final paragraph summarises the journey (single school strike → global movement) and ends with a powerful final thought:
+      <div class="quote">"…every action matters, and that no one is ever too young, or too small, to make a difference."</div>
+    </div>
+
+    <div class="criteria-row" onclick="toggle(this)">
+      <div class="cat-label">Organization</div>
+      <div class="criteria-text">I paraphrased and summarised my research rather than copying from sources.<span class="tap-icon">▼</span></div>
+      <div class="rating"><div class="rating-box">NY</div><div class="rating-box">S</div><div class="rating-box active">✓</div></div>
+    </div>
+    <div class="evidence-panel">
+      <strong>Evidence:</strong> The writing consistently reads as original paraphrasing. Information is presented in your own voice with a clear teaching tone, not copied from sources.
+    </div>
+
+    <div class="criteria-row" onclick="toggle(this)">
+      <div class="cat-label">Organization</div>
+      <div class="criteria-text">I grouped information into sections with focused paragraphs. I used headings and subheadings.<span class="tap-icon">▼</span></div>
+      <div class="rating"><div class="rating-box">NY</div><div class="rating-box">S</div><div class="rating-box active">✓</div></div>
+    </div>
+    <div class="evidence-panel">
+      <strong>Evidence:</strong> Six clear, well-organised sections each with a heading: <strong>Introduction</strong>, <strong>Early Life</strong>, <strong>Taking Action: The School Strike</strong>, <strong>Challenges and Obstacles</strong>, <strong>Achievements and Recognition</strong>, <strong>Legacy and Impact</strong>, plus a <strong>Glossary</strong>. Each section stays focused on one aspect.
+    </div>
+  </div>
+
+  <!-- DEVELOPMENT -->
+  <div class="section-header">📝 Development</div>
+  <div class="criteria-group" id="dev-group">
+
+    <div class="criteria-row" onclick="toggle(this)">
+      <div class="cat-label">Elaboration</div>
+      <div class="criteria-text">I taught my readers interesting and important things about the person.<span class="tap-icon">▼</span></div>
+      <div class="rating"><div class="rating-box">NY</div><div class="rating-box">S</div><div class="rating-box active">✓</div></div>
+    </div>
+    <div class="evidence-panel">
+      <strong>Evidence:</strong> The article teaches readers about Greta's childhood, her diagnosis and how she views it, her school strike origins, the global movement it sparked, her sailing trip to New York, her awards, and her legacy. There is a rich variety of interesting information throughout.
+    </div>
+
+    <div class="criteria-row" onclick="toggle(this)">
+      <div class="cat-label">Elaboration</div>
+      <div class="criteria-text">I included different kinds of facts and details, such as numbers, dates, names, examples, and quotes.<span class="tap-icon">▼</span></div>
+      <div class="rating"><div class="rating-box">NY</div><div class="rating-box">S</div><div class="rating-box active">✓</div></div>
+    </div>
+    <div class="evidence-panel">
+      <strong>Evidence:</strong><br>
+      <strong>Numbers:</strong> 1.6 million people, 125 countries, 160 countries, 15-day journey<br>
+      <strong>Dates:</strong> 3rd January 2003, August 2018, August 2019, 2023<br>
+      <strong>Names:</strong> Stockholm, Beata, Malmö, Plymouth, Time magazine, Amnesty International<br>
+      <strong>Quotes:</strong> "You have stolen my dreams…", "no grey areas…", "superpower", "We can't just continue living as if there was no tomorrow…"
+    </div>
+
+    <div class="criteria-row" onclick="toggle(this)">
+      <div class="cat-label">Elaboration</div>
+      <div class="criteria-text">I used text structures like compare/contrast, cause/effect, or problem/solution. I may have used bold words or definition boxes.<span class="tap-icon">▼</span></div>
+      <div class="rating"><div class="rating-box">NY</div><div class="rating-box">S</div><div class="rating-box active">✓</div></div>
+    </div>
+    <div class="evidence-panel">
+      <strong>Evidence:</strong> You use <strong>cause/effect</strong> (learning about climate change → becoming an activist; personal changes not enough → starting the school strike). You use <strong>problem/solution</strong> (climate crisis → Greta's activism). You included <strong>bold words</strong> ("resilience") and a full <strong>glossary</strong> acting as a definition box for key terms like advocate, vegan, fossil fuels, and neurodevelopmental.
+    </div>
+
+    <div class="criteria-row" onclick="toggle(this)">
+      <div class="cat-label">Craft</div>
+      <div class="criteria-text">I made careful choices about which information to include or leave out.<span class="tap-icon">▼</span></div>
+      <div class="rating"><div class="rating-box">NY</div><div class="rating-box">S</div><div class="rating-box active">✓</div></div>
+    </div>
+    <div class="evidence-panel">
+      <strong>Evidence:</strong> The article is well-curated. Every piece of information connects to the central theme of Greta's activism and impact. You didn't overload with unnecessary detail — each section is purposeful and builds on the last.
+    </div>
+
+    <div class="criteria-row" onclick="toggle(this)">
+      <div class="cat-label">Craft</div>
+      <div class="criteria-text">I made deliberate word choices to teach my readers, using and repeating key words about my topic.<span class="tap-icon">▼</span></div>
+      <div class="rating"><div class="rating-box">NY</div><div class="rating-box">S</div><div class="rating-box active">✓</div></div>
+    </div>
+    <div class="evidence-panel">
+      <strong>Evidence:</strong> Key topic vocabulary is repeated naturally throughout: <em>climate change, activist, activism, protest, strike, advocate, environment, planet</em>. You also deliberately introduce and define terms for the reader (e.g., "An advocate is someone who…").
+    </div>
+
+    <div class="criteria-row" onclick="toggle(this)">
+      <div class="cat-label">Craft</div>
+      <div class="criteria-text">When possible, I chose interesting comparisons and used figurative language to clarify my points.<span class="tap-icon">▼</span></div>
+      <div class="rating"><div class="rating-box">NY</div><div class="rating-box">S</div><div class="rating-box active">✓</div></div>
+    </div>
+    <div class="evidence-panel">
+      <strong>Evidence:</strong> A beautiful simile:
+      <div class="quote">"Like a single spark that lights an enormous fire, what started as one girl sitting quietly on a pavement had grown into a movement that swept across continents and oceans."</div>
+      Also a metaphor: Greta calls her autism her <em>"superpower"</em>.
+    </div>
+
+    <div class="criteria-row" onclick="toggle(this)">
+      <div class="cat-label">Craft</div>
+      <div class="criteria-text">I used a teaching tone, using phrases such as 'that means…', 'what that really means is…', and 'let me explain…'<span class="tap-icon">▼</span></div>
+      <div class="rating"><div class="rating-box">NY</div><div class="rating-box">S</div><div class="rating-box active">✓</div></div>
+    </div>
+    <div class="evidence-panel">
+      <strong>Evidence:</strong> Clear teaching tone throughout:
+      <div class="quote">"An advocate is someone who speaks up and takes action to support a cause they believe in."</div>
+      <div class="quote">"This is a neurodevelopmental condition that affects how a person communicates and experiences the world around them."</div>
+      <div class="quote">"…which translates to 'School Strike for Climate'."</div>
+    </div>
+  </div>
+
+  <!-- LANGUAGE CONVENTIONS -->
+  <div class="section-header">✏️ Language Conventions</div>
+  <div class="criteria-group" id="lang-group">
+
+    <div class="criteria-row" onclick="toggle(this)">
+      <div class="cat-label">Punctuation</div>
+      <div class="criteria-text">I used full stops and commas correctly so my sentences do not run on or become too long.<span class="tap-icon">▼</span></div>
+      <div class="rating"><div class="rating-box">NY</div><div class="rating-box">S</div><div class="rating-box active">✓</div></div>
+    </div>
+    <div class="evidence-panel">
+      <strong>Evidence:</strong> Full stops and commas are used accurately throughout. Sentences are well-controlled — none run on or become overly long. Commas correctly separate clauses, items in lists, and introductory phrases.
+    </div>
+
+    <div class="criteria-row" onclick="toggle(this)">
+      <div class="cat-label">Grammar</div>
+      <div class="criteria-text">I wrote in the past tense when describing events and kept my tenses consistent.<span class="tap-icon">▼</span></div>
+      <div class="rating"><div class="rating-box">NY</div><div class="rating-box">S</div><div class="rating-box active">✓</div></div>
+    </div>
+    <div class="evidence-panel">
+      <strong>Evidence:</strong> Past tense is used consistently for events: <em>"was born," "grew up," "learned," "made," "sat," "travelled," "delivered," "declared."</em> Present tense is only used appropriately (e.g., in the introduction to hook the reader, and in the conclusion for ongoing relevance).
+    </div>
+
+    <div class="criteria-row" onclick="toggle(this)">
+      <div class="cat-label">Grammar</div>
+      <div class="criteria-text">I used complete sentences that make sense when read back.<span class="tap-icon">▼</span></div>
+      <div class="rating"><div class="rating-box">NY</div><div class="rating-box">S</div><div class="rating-box active">✓</div></div>
+    </div>
+    <div class="evidence-panel">
+      <strong>Evidence:</strong> Every sentence in the article is complete and makes sense. There are no fragments or confusing structures.
+    </div>
+
+    <div class="criteria-row" onclick="toggle(this)">
+      <div class="cat-label">Grammar</div>
+      <div class="criteria-text">I varied my sentence structure, using a mix of simple, compound, and complex sentences.<span class="tap-icon">▼</span></div>
+      <div class="rating"><div class="rating-box">NY</div><div class="rating-box">S</div><div class="rating-box active">✓</div></div>
+    </div>
+    <div class="evidence-panel">
+      <strong>Evidence:</strong><br>
+      <strong>Simple:</strong> "Greta's journey was far from easy."<br>
+      <strong>Compound:</strong> "She remained calm and determined, always using facts and science to support her arguments."<br>
+      <strong>Complex:</strong> "While many of her classmates were able to move on with their day, Greta could not stop thinking about what she had seen."
+    </div>
+
+    <div class="criteria-row" onclick="toggle(this)">
+      <div class="cat-label">Spelling &amp; Capitalisation</div>
+      <div class="criteria-text">I accurately spelled words and used capital letters for proper nouns and at the beginning of sentences.<span class="tap-icon">▼</span></div>
+      <div class="rating"><div class="rating-box">NY</div><div class="rating-box">S</div><div class="rating-box active">✓</div></div>
+    </div>
+    <div class="evidence-panel">
+      <strong>Evidence:</strong> Spelling is accurate throughout the entire piece. Proper nouns are correctly capitalised: <em>Greta Thunberg, Stockholm, Sweden, Asperger syndrome, United Nations, Time, Amnesty International, Malmö, Plymouth, New York City, Stockholm University, Beata, Skolstrejk för Klimatet</em>. Sentence capitals are consistent.
+    </div>
+  </div>
+
+  <p class="expand-hint">👆 Tap any row to see evidence from your article</p>
+</div>
+
+<script>
+function toggle(row) {
+  const panel = row.nextElementSibling;
+  if (row.classList.contains('expanded')) {
+    row.classList.remove('expanded');
+    panel.classList.remove('show');
+  } else {
+    // close all others
+    document.querySelectorAll('.criteria-row.expanded').forEach(r => {
+      r.classList.remove('expanded');
+      r.nextElementSibling.classList.remove('show');
+    });
+    row.classList.add('expanded');
+    panel.classList.add('show');
+  }
+}
+</script>
+</body>
+</html>
